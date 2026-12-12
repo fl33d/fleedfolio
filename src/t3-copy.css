@@ -205,6 +205,13 @@ body:has(.app.mode-edit) { scrollbar-color: var(--t3-lav) transparent; }
   outline: 2px solid var(--t3-lav-deep); outline-offset: 2px;
 }
 .app .dock-reopen:focus-visible { outline: 2px solid var(--t3-lav-deep); outline-offset: 2px; }
+/* Reopen pill (sibling of .dock, missed in Draft 2): the chrome layer
+   paints its label near-white and the signature focus ring is pale
+   lavender at (0,4,0) — restate label, hover and focus to win. */
+.app .dock-reopen.chrome span { color: #2a2735; text-shadow: none; }
+.app .dock-reopen.chrome:hover { color: #17141f; background: #f0eef7; box-shadow: var(--t3-shadow-sm); }
+.app .dock-reopen.chrome:hover span { color: #17141f; }
+.app .dock-reopen.chrome:focus-visible { outline: 2px solid var(--t3-lav-deep); outline-offset: 2px; }
 
 /* ── Popovers: keep dark glass, take T3 radius/shadow/motion ── */
 .app .cz-panel {

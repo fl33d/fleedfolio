@@ -312,6 +312,10 @@ check("dock focus ring restated at (0,4,1) selector list",
       and ".app .dock .dock-toggle button:focus-visible {" in t3copy)
 check("segmented track colour on mode-group element",
       ".app .dock-mode-group {\n  border-color: transparent;\n  background: #f0eef7;" in t3copy)
+check("reopen label/hover/focus restated at winning specificity (Round 5)",
+      ".app .dock-reopen.chrome span { color: #2a2735; text-shadow: none; }" in t3copy
+      and ".app .dock-reopen.chrome:hover { color: #17141f; background: #f0eef7;" in t3copy
+      and ".app .dock-reopen.chrome:focus-visible { outline: 2px solid var(--t3-lav-deep);" in t3copy)
 
 print(f"\nFAILURES: {len(failures)}")
 sys.exit(1 if failures else 0)
