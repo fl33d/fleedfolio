@@ -56,7 +56,7 @@
   font-size: .81rem;
   font-weight: 500;
   margin-bottom: .6rem;
-  color: color-mix(in oklab,var(--ink) 65%,transparent);
+  color: var(--dim);
 }
 .mode-edit .pf-section-head {
   font-size: .91rem;
@@ -114,7 +114,7 @@
   background: #f4f3eb;
   color: #262923;
 }
-.app .dock-publish:hover { background: #dce4c9; color:#263127; }
+.app .dock-publish:hover { background: #dcd2db; color:#262632; }
 .app .dock-icon:hover,.app .cz-trigger:hover { background:rgb(255 255 255 / .1); }
 .app .cz-panel {
   border-radius: 18px;
@@ -150,25 +150,25 @@
   -webkit-backdrop-filter:blur(32px) saturate(1.3);backdrop-filter:blur(32px) saturate(1.3);
 }
 .el-panel-header { display:flex; justify-content:space-between;align-items:start;gap:12px; }
-.el-panel-header small { display:block;color:#bbc4b4;font-size:.76rem;letter-spacing:.01em; }
+.el-panel-header small { display:block;color:#bbb7c1;font-size:.76rem;letter-spacing:.01em; }
 .el-panel-header h2 { margin:6px 0 18px;font:400 2.1rem/1.04 var(--font-display);letter-spacing:-.035em; }
 .el-close { border:1px solid rgb(255 255 255 / .14);padding:8px;border-radius:9px;color:#f0f1e8; }
 .el-close:hover { background:rgb(255 255 255 / .11); }
-.el-search { display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid rgb(255 255 255 / .15);border-radius:11px;color:#bac7b9;background:rgb(255 255 255 / .085); }
+.el-search { display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid rgb(255 255 255 / .15);border-radius:11px;color:#bab9c7;background:rgb(255 255 255 / .085); }
 .el-search input { min-width:0;flex:1;background:transparent;border:0;color:#f2f1e9;font:400 15px var(--font-sans);outline:none; }
 .el-search input::placeholder { color:#c0c5bb; }
-.el-search:focus-within { outline:2px solid #b9ccae;outline-offset:2px; }
+.el-search:focus-within { outline:2px solid #b9b3c7;outline-offset:2px; }
 .el-options { margin-top:14px;display:grid; gap:4px; }
 .el-options>button { display:grid;grid-template-columns:30px 1fr 20px;gap:10px;align-items:center;width:100%;padding:11px 9px;text-align:left;border-radius:10px;transition:background .18s; }
 .el-options>button:hover,.el-options>button:focus-visible { background:rgb(255 255 255 / .095); }
-.el-options>button:focus-visible,.el-close:focus-visible,.el-trigger:focus-visible { outline:2px solid #d8ebc4;outline-offset:2px; }
+.el-options>button:focus-visible,.el-close:focus-visible,.el-trigger:focus-visible { outline:2px solid #d8cee1;outline-offset:2px; }
 .el-options>button:disabled { opacity:.35;cursor:not-allowed; }
-.el-option-icon { width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:rgb(255 255 255 / .11);font:500 12px var(--font-sans);color:#d2ddc9; }
+.el-option-icon { width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:rgb(255 255 255 / .11);font:500 12px var(--font-sans);color:#d2cdd9; }
 .el-options strong { display:block;font:600 14px/1.3 var(--font-sans);color:#f7f6f1; }
-.el-options small { display:block;margin-top:4px;font:400 12px/1.4 var(--font-sans);color:#bdc4b9; }
-.el-options svg { color:#c7d9bd; }
-.el-empty { color:#c0c8b8;font-size:.9rem;padding:12px; }
-.el-footnote { color:#aab5a8;font-size:.78rem;line-height:1.55;margin:15px 2px 0; }
+.el-options small { display:block;margin-top:4px;font:400 12px/1.4 var(--font-sans);color:#bdbbc2; }
+.el-options svg { color:#c7c2d4; }
+.el-empty { color:#c0bcc4;font-size:.9rem;padding:12px; }
+.el-footnote { color:#aaa9b4;font-size:.78rem;line-height:1.55;margin:15px 2px 0; }
 
 /* Compact touch-first toolbar; full controls remain accessible in Customise. */
 @media (max-width: 640px) {
@@ -258,7 +258,7 @@
 }
 .pf-reel-dot {
   width:8px;height:8px;flex:0 0 auto;border-radius:100%;
-  background:var(--language-colour,#a9b79c);
+  background:var(--language-colour,#8f93a8);
   box-shadow:0 0 0 1px color-mix(in oklab,var(--ink) 10%,transparent);
 }
 .pf-skill-reel.is-moving .pf-reel-track {

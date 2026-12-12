@@ -26,8 +26,8 @@
   --font-display: "Instrument Serif", Georgia, serif;
   --font-mono: "SFMono-Regular", Consolas, monospace;
   --ink: #f4f4ef;
-  --dim: #d5ddd5;
-  --faint: #b8c4ba;
+  --dim: #d5d5dd;
+  --faint: #b8b9c5;
   --hair: rgba(255,255,255,.16);
   scrollbar-color: rgba(255,255,255,.28) transparent;
 }
@@ -43,7 +43,7 @@
 }
 .fleed-customize-panel .cz-panel-intro > p {
   font-size: 13px;
-  color: #d5dcd2;
+  color: #d5d3db;
   margin-top: 6px;
 }
 .fleed-customize-panel .cz-looks {
@@ -70,8 +70,8 @@
   background: rgba(255,255,255,.055);
 }
 .fleed-customize-panel .cz-look[aria-pressed=true] {
-  border-color: rgba(230,247,216,.94);
-  background: rgba(230,247,216,.10);
+  border-color: rgba(230,223,240,.94);
+  background: rgba(230,223,240,.10);
 }
 .fleed-customize-panel .cz-look-preview { height: 71px; border-radius: 8px; }
 .fleed-customize-panel .cz-look-title {
@@ -80,7 +80,7 @@
 }
 .fleed-customize-panel .cz-look-hint {
   font: 400 12px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;
-  color: #c5d2c6;
+  color: #c5c5d3;
   margin-top: 2px;
 }
 .fleed-customize-panel .cz-palettes {
@@ -114,7 +114,7 @@
 }
 .fleed-customize-panel .cz-advanced>summary { font: 600 13px "Helvetica Neue",Helvetica,Arial,sans-serif; }
 .fleed-customize-panel :is(button,input,summary):focus-visible {
-  outline: 2px solid #e2f3d1;
+  outline: 2px solid #e2d9eb;
   outline-offset: 3px;
 }
 .fleed-customize-panel .cz-utility { min-height: 42px; }
@@ -279,13 +279,13 @@
 }
 .app .pf-skill-reel.pf-skill-labels-text .pf-reel-fallback { display: none; }
 .fleed-customize-panel .cz-skill-label {
-  color: #cbd5cc;
+  color: #cbcbd6;
   font: 500 12px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;
   margin-bottom: -5px;
 }
 .fleed-customize-panel .cz-skill-tip {
   font: 400 12px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;
-  color: #bacabe;
+  color: #babccc;
 }
 @media(max-width:440px) {
   .app .pf-skill-reel.is-grid .pf-reel-group { gap: 9px; }
@@ -381,7 +381,7 @@
   border-radius: 999px;
   background: rgba(255,255,255,.10);
   cursor: pointer;
-  color: #c9dfbd;
+  color: #c9c3d9;
   font: 500 10px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
   letter-spacing: .02em;
   text-transform: none;
@@ -394,7 +394,7 @@
 }
 .fleed-customize-panel .el-empty {
   padding: 12px 4px;
-  color: #d5ddd5;
+  color: #d5d5dd;
   font-size: 12px;
 }
 @media(max-width:440px) {

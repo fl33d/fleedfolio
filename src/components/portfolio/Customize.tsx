@@ -26,13 +26,13 @@ import { normalizeCustomSlug } from '@/lib/portfolio-slug'
 const EXPRESSIONS: Record<LookKey, {
   palette: PaletteKey; font: FontKey; accent: string; texture: TextureKey
 }> = {
-  classic: { palette: 'ink', font: 'serif', accent: '#a9b79c', texture: 'none' },
+  classic: { palette: 'ink', font: 'serif', accent: '#8f93a8', texture: 'none' },
   editorial: { palette: 'paper', font: 'serif', accent: '#c56f55', texture: 'bloom' },
   glass: { palette: 'stone', font: 'sans', accent: '#92d9df', texture: 'bloom' },
   brutal: { palette: 'paper', font: 'sans', accent: '#e85f47', texture: 'grid' },
   aero: { palette: 'paper', font: 'sans', accent: '#69b8d3', texture: 'bloom' },
   print: { palette: 'paper', font: 'serif', accent: '#ae665e', texture: 'halftone' },
-  neo: { palette: 'ink', font: 'mono', accent: '#c7fa50', texture: 'grid' },
+  neo: { palette: 'ink', font: 'mono', accent: '#7a6fe0', texture: 'grid' },
   playful: { palette: 'paper', font: 'sans', accent: '#ed7d59', texture: 'halftone' },
 }
 const SECTIONS: { key: SectionKey; label: string }[] = [

@@ -160,7 +160,7 @@ export type Portfolio = {
 
 /** Muted, natural tones: sage, clay, mist, sand, blossom, stone. */
 export const ACCENTS = [
-  '#a9b79c',
+  '#8f93a8',
   '#d09a7c',
   '#9fb3c1',
   '#d6c29a',

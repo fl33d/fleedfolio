@@ -238,7 +238,7 @@
 .app .cz-panel {width:min(26rem,calc(100vw - 1.5rem));gap:1.1rem;padding:1.2rem;}
 .app .cz-panel-intro{padding-bottom:2px}
 .app .cz-panel-intro>span{display:block;font:400 2.1rem/.98 var(--font-display);letter-spacing:-.055em;color:#f4f3ee}
-.app .cz-panel-intro>p{font:400 .84rem/1.5 var(--font-sans);color:#b9c2b6;margin-top:8px}
+.app .cz-panel-intro>p{font:400 .84rem/1.5 var(--font-sans);color:#b9b7c1;margin-top:8px}
 .app .cz-looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .app .cz-look{
   min-width:0;display:grid;gap:7px;text-align:left;padding:6px;
@@ -246,7 +246,7 @@
   color:#eaebe4;transition:border-color .2s,background .2s;
 }
 .app .cz-look:hover{background:rgb(255 255 255 / .065)}
-.app .cz-look[aria-pressed='true']{border-color:#d9e4c5;background:rgb(255 255 255 / .085)}
+.app .cz-look[aria-pressed='true']{border-color:#d9cfda;background:rgb(255 255 255 / .085)}
 .app .cz-look-preview{
   display:block;height:94px;position:relative;overflow:hidden;border-radius:7px;
   background:var(--look-paper);color:var(--look-ink);
@@ -277,20 +277,20 @@
 .app .cz-look-preview[data-look='print'] .cz-look-rule{height:1px;background:var(--look-ink)}
 .app .cz-look-preview[data-look='neo']{
   background-color:#13191c;
-  background-image:linear-gradient(#2b3f36 1px,transparent 1px),linear-gradient(90deg,#2b3f36 1px,transparent 1px);
+  background-image:linear-gradient(#2b3045 1px,transparent 1px),linear-gradient(90deg,#2b3045 1px,transparent 1px);
   background-size:22px 22px;
 }
 .app .cz-look-preview[data-look='neo'] .cz-look-text{font:500 57px/.9 var(--font-mono);color:var(--look-ink)}
 .app .cz-look-preview[data-look='playful'] .cz-look-orb{opacity:.85;width:85px;height:85px;top:-12px;right:-10px;border-radius:32% 68% 46% 54%}
 .app .cz-look-preview[data-look='playful'] .cz-look-text{font:bold 62px/.8 var(--font-sans);bottom:16px}
-.app .cz-look-hint {font:.75rem/1.55 var(--font-sans);color:#b6c2b6;margin-top:9px}
+.app .cz-look-hint {font:.75rem/1.55 var(--font-sans);color:#b6b6c2;margin-top:9px}
 .app .cz-surface-options{display:flex;flex-wrap:wrap;gap:7px}
 .app .cz-surface-options button{
   border:1px solid rgb(255 255 255 / .2);border-radius:99px;
   min-height:34px;padding:7px 11px;color:#e8ebe0;
   font:500 .81rem/1.3 var(--font-sans);
 }
-.app .cz-surface-options button[aria-pressed='true']{background:#e0e8d7;color:#1d2e24;border-color:#e0e8d7}
+.app .cz-surface-options button[aria-pressed='true']{background:#e0dbe4;color:#1d2032;border-color:#e0dbe4}
 .app .cz-surface-options button:hover:not([aria-pressed='true']){background:rgb(255 255 255 / .1)}
 .app .cz-advanced{border-top:1px solid rgb(255 255 255 / .15);margin-top:.15rem}
 .app .cz-advanced>summary{
@@ -302,14 +302,14 @@
 .app .cz-advanced>summary::-webkit-details-marker{display:none}
 .app .cz-advanced>summary svg{transition:transform .2s}
 .app .cz-advanced[open]>summary svg{transform:rotate(180deg)}
-.app .cz-advanced>summary:focus-visible{outline:2px solid #d9e6c4;outline-offset:2px}
+.app .cz-advanced>summary:focus-visible{outline:2px solid #d9cedc;outline-offset:2px}
 .app .cz-advanced-content{display:grid;gap:1.3rem;padding-block:12px 8px}
 .app .cz-colour-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .app .cz-colour-pair label{display:flex;align-items:center;justify-content:space-between;font:.81rem var(--font-sans);color:#e9ebdf}
 .app .cz-colour-pair input{width:44px;height:40px;padding:3px;border-radius:8px;border:1px solid rgb(255 255 255 / .2);background:transparent}
-.app .cz-muted-action{display:block;margin-top:7px;font:.77rem var(--font-sans);color:#c8d4bf;text-decoration:underline;text-underline-offset:4px}
+.app .cz-muted-action{display:block;margin-top:7px;font:.77rem var(--font-sans);color:#c8c3d0;text-decoration:underline;text-underline-offset:4px}
 .app .cz-look:focus-visible,.app .cz-surface-options button:focus-visible,.app .cz-muted-action:focus-visible{
-  outline:2px solid #d4e4c3;outline-offset:2px;
+  outline:2px solid #d4cbdc;outline-offset:2px;
 }
 
 /* The workbench does not inherit a look's palette: only the portfolio does. */
@@ -343,7 +343,7 @@
 .pf-reel-badge .pf-language-icon{width:22px;height:22px}
 .pf-reel-badge .pf-reel-fallback{
   width:8px;height:8px;flex:none;border-radius:100%;
-  background:var(--language-colour,#a9b79c);
+  background:var(--language-colour,#8f93a8);
 }
 .pf-reel-badge .pf-language-icon + .pf-reel-fallback{display:none}
 .pf-chip .pf-language-icon {width:17px;height:17px;min-width:17px;min-height:17px}

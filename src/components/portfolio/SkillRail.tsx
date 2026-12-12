@@ -77,7 +77,7 @@ export function SkillRail({
     const text = labels !== 'icons' || !knownIcon
     return (
       <span className="pf-reel-badge" key={index} style={{
-        '--language-colour': LANGUAGE_COLOURS[skill.toLowerCase()] || '#a9b79c',
+        '--language-colour': LANGUAGE_COLOURS[skill.toLowerCase()] || '#8f93a8',
       } as CSSProperties}>
         {icon && <LanguageIcon name={skill} />}
         <span className="pf-reel-fallback" aria-hidden="true" />

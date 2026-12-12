@@ -1,0 +1,37 @@
+/* Principles pass (2026-12-12, user-requested fleedfolio fix-up).
+   Loaded last so it wins equal-specificity ties; selectors replicate the
+   source specificity where a look layer raises it. Scope: remove 1px
+   hairline section/field rules and let tint/shadow/whitespace separate
+   sections. Emphatic look-defining borders (>=1.5px ink/accent in the
+   brutal/print/neo looks), control outlines (buttons, pills, segmented
+   controls), and the print CV sheet rules are intentionally kept.
+   Contrast tokens (--dim/--faint) and the green-to-lavender hue shift
+   were fixed at source; see scripts/verify-principles.py. */
+
+/* Sections: no hairline rules */
+.pf-works { border-top-color: transparent; }
+.pf-work { border-bottom-color: transparent; }
+.pf-timeline { border-top-color: transparent; }
+.pf-row { border-bottom-color: transparent; }
+.pf-social { border-bottom-color: transparent; }
+.pf-footer { border-top-color: transparent; }
+.mode-edit .pf-nav { border-bottom-color: transparent; }
+.app .pf-skill-reel.is-list .pf-reel-badge { border-bottom-color: transparent; }
+.app[data-look='editorial'] .pf-section-head { border-bottom-color: transparent; }
+.app[data-look='neo'] .pf-hero { border-bottom-color: transparent; }
+.app[data-look='neo'] .pf-work { border-bottom-color: transparent; }
+.pf-github-suggestions > button { border-bottom-color: transparent; }
+.app .cz-advanced { border-top-color: transparent; }
+.cz-toggles { border-top-color: transparent; }
+.cz-toggle { border-bottom-color: transparent; }
+.share-footnote { border-top-color: transparent; }
+.fleed-elements-panel .el-compact-heading { border-bottom-color: transparent; }
+
+.pf-skill-editor { border-top-color: transparent; border-bottom-color: transparent; }
+.fleed-customize-panel .cz-panel-heading { border-bottom-color: transparent; }
+.pf-section-rule { background: transparent; }
+
+/* Fields: the persistent hair baseline goes; the accent focus line
+   (.field-line, scaleX on focus-within) remains the only underline. */
+.field::after { background: transparent; }
+.field:hover::after { background: transparent; }

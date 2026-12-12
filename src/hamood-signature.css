@@ -905,7 +905,7 @@ body { -webkit-tap-highlight-color: transparent; }
 
 /* A success label should read like interface copy, not terminal metadata. */
 .share-kicker {
-  color: #c5d0bb;
+  color: #c5c0cb;
   font: 550 12px/1.35 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -.01em;
   text-transform: none;
