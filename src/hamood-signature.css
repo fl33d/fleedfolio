@@ -16,8 +16,8 @@
 .app .chrome {
   --accent-c: #a7abc2;
   --accent-t: #a7abc2;
-  --dim: rgba(247,247,248,.76);
-  --faint: rgba(247,247,248,.48);
+  --dim: rgba(247,247,248,.84);
+  --faint: rgba(247,247,248,.70);
   --hair: rgba(247,247,248,.14);
   --ease: var(--hf-ease);
 }
@@ -297,7 +297,7 @@
   --font-mono: "JetBrains Mono", SFMono-Regular, Consolas, monospace;
   --ink: #f7f7f8;
   --dim: #dedee2;
-  --faint: #a6a6af;
+  --faint: #b9b9c4;
   --hair: rgba(247,247,248,.15);
   scrollbar-color: rgba(247,247,248,.25) transparent;
 }

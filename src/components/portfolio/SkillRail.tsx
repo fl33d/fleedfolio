@@ -5,10 +5,10 @@ import type { Theme } from '@/lib/portfolio'
 const LANGUAGE_COLOURS: Record<string, string> = {
   python:'#3572A5', javascript:'#f1e05a', typescript:'#3178c6',
   html:'#e34c26', css:'#563d7c', rust:'#dea584', go:'#00add8',
-  java:'#b07219', 'c++':'#f34b7d', c:'#555555', 'c#':'#178600',
+  java:'#b07219', 'c++':'#f34b7d', c:'#555555', 'c#':'#000686',
   ruby:'#701516', php:'#4f5d95', swift:'#f05138', kotlin:'#a97bff',
-  shell:'#89e051', bash:'#89e051', dart:'#00b4ab', lua:'#000080',
-  vue:'#41b883', scss:'#c6538c', svelte:'#ff3e00',
+  shell:'#5169e0', bash:'#5169e0', dart:'#6a00b4', lua:'#000080',
+  vue:'#6d41b8', scss:'#c6538c', svelte:'#ff3e00',
   'jupyter notebook':'#da5b0b', dockerfile:'#384d54',
 }
 /**

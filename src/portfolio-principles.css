@@ -2,11 +2,14 @@
    Loaded last so it wins equal-specificity ties; selectors replicate the
    source specificity where a look layer raises it. Scope: remove 1px
    hairline section/field rules and let tint/shadow/whitespace separate
-   sections. Emphatic look-defining borders (>=1.5px ink/accent in the
-   brutal/print/neo looks), control outlines (buttons, pills, segmented
-   controls), and the print CV sheet rules are intentionally kept.
-   Contrast tokens (--dim/--faint) and the green-to-lavender hue shift
-   were fixed at source; see scripts/verify-principles.py. */
+   sections. Small editor controls that were 1px-outlined chips become
+   soft-filled instead (pf-work-actions, pf-add-icon, pf-chip,
+   pf-github-disclosure, pf-github-found pills). Emphatic look-defining
+   borders (>=1.5px ink/accent in the brutal/print/neo looks), the dock /
+   segmented-control / panel outlines, and the print CV sheet rules are
+   intentionally kept. Contrast tokens (--dim/--faint) and the
+   green-to-lavender hue shift were fixed at source; see
+   scripts/verify-principles.py. */
 
 /* Sections: no hairline rules */
 .pf-works { border-top-color: transparent; }
@@ -27,11 +30,25 @@
 .share-footnote { border-top-color: transparent; }
 .fleed-elements-panel .el-compact-heading { border-bottom-color: transparent; }
 
-.pf-skill-editor { border-top-color: transparent; border-bottom-color: transparent; }
+.app .pf-skill-editor { border-top-color: transparent; border-bottom-color: transparent; }
 .fleed-customize-panel .cz-panel-heading { border-bottom-color: transparent; }
-.pf-section-rule { background: transparent; }
+/* Section rule bars: transparent in every look (neo paints them accent at
+   higher specificity) and never animated in. The 1px flex spacer remains
+   as layout whitespace only. */
+.app[data-look] .pf-section-rule { background: transparent; }
+.is-in .pf-section-rule { transform: none; }
+
+/* Small controls: soft fill replaces the 1px outline. */
+.app .pf-work-actions { border-color: transparent; background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.app .pf-add-icon { border-color: transparent; background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.app .pf-add:hover .pf-add-icon { border-color: transparent; background: color-mix(in oklab, var(--accent-c) 22%, transparent); }
+.pf-github-disclosure { border-color: transparent; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.pf-github-found span { border-color: transparent; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.pf-chip { border-color: transparent; background: color-mix(in oklab, var(--ink) 7%, transparent); }
 
 /* Fields: the persistent hair baseline goes; the accent focus line
    (.field-line, scaleX on focus-within) remains the only underline. */
 .field::after { background: transparent; }
 .field:hover::after { background: transparent; }
+.portfolio .pf-name .field:hover::after,
+.portfolio .pf-name .field:focus-within::after { background: transparent; }

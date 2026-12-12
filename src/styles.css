@@ -148,8 +148,8 @@ code {
 .app {
   --ink: #e9e5dc;
   --paper: #121110;
-  --dim: color-mix(in oklab, var(--ink) 75%, transparent);
-  --faint: color-mix(in oklab, var(--ink) 70%, transparent);
+  --dim: color-mix(in oklab, var(--ink) 80%, transparent);
+  --faint: color-mix(in oklab, var(--ink) 75%, transparent);
   --hair: color-mix(in oklab, var(--ink) 9%, transparent);
   --accent-c: #8f93a8;
   --accent-t: var(--accent-c);
@@ -171,8 +171,8 @@ html { scroll-behavior: smooth; }
 /* Editor chrome (dock, hint, panel) keeps its own dark tone whatever the page palette */
 .chrome {
   --ink: #e9e5dc; --paper: #121110;
-  --dim: color-mix(in oklab, var(--ink) 75%, transparent);
-  --faint: color-mix(in oklab, var(--ink) 70%, transparent);
+  --dim: color-mix(in oklab, var(--ink) 80%, transparent);
+  --faint: color-mix(in oklab, var(--ink) 75%, transparent);
   --hair: color-mix(in oklab, var(--ink) 9%, transparent);
   color: var(--ink);
 }

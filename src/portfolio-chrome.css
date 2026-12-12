@@ -26,8 +26,8 @@
   --font-display: "Instrument Serif", Georgia, serif;
   --font-mono: "SFMono-Regular", Consolas, monospace;
   --ink: #f4f4ef;
-  --dim: #d5d5dd;
-  --faint: #b8b9c5;
+  --dim: #e3e3ea;
+  --faint: #c9cad6;
   --hair: rgba(255,255,255,.16);
   scrollbar-color: rgba(255,255,255,.28) transparent;
 }
