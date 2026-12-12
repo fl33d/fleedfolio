@@ -134,10 +134,13 @@ body:has(.app.mode-edit) { scrollbar-color: var(--t3-lav) transparent; }
 }
 .app .dock-mode-group {
   border-color: transparent;
-  background: transparent;
+  background: #f0eef7;
+  border-radius: 999px;
   padding: 0;
 }
 .app .dock-toggle { background: #f0eef7; border-radius: 999px; }
+/* Finishing layer paints the toggle white .065 at (0,4,0) — match it. */
+.app .dock.chrome .dock-toggle { background: #f0eef7; border-color: transparent; }
 .app .dock-toggle::after { background: transparent; }
 .app .dock-toggle-pill {
   border-color: transparent;
@@ -171,6 +174,9 @@ body:has(.app.mode-edit) { scrollbar-color: var(--t3-lav) transparent; }
   border-color: transparent; box-shadow: none;
 }
 .app .dock .dock-hide { color: #2a2735; }
+.app .dock .dock-hide:hover {
+  color: #17141f; background: #f0eef7; border-color: transparent;
+}
 .app .dock .dock-toggle button:hover { color: #17141f; }
 .app .dock .dock-publish {
   background: #17141f; color: #ffffff;
@@ -190,7 +196,14 @@ body:has(.app.mode-edit) { scrollbar-color: var(--t3-lav) transparent; }
   -webkit-backdrop-filter: blur(18px) saturate(1.25);
   backdrop-filter: blur(18px) saturate(1.25);
 }
-.app .dock button:focus-visible,
+/* Focus ring restated at the signature layer's exact specificity
+   (0,4,1): its pale #c5c7d8 was 1.68:1 on the white pill. */
+.app .dock .dock-publish:focus-visible,
+.app .dock .dock-hide:focus-visible,
+.app .dock .cz-trigger:focus-visible,
+.app .dock .dock-toggle button:focus-visible {
+  outline: 2px solid var(--t3-lav-deep); outline-offset: 2px;
+}
 .app .dock-reopen:focus-visible { outline: 2px solid var(--t3-lav-deep); outline-offset: 2px; }
 
 /* ── Popovers: keep dark glass, take T3 radius/shadow/motion ── */

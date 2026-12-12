@@ -303,6 +303,15 @@ check("chrome bar markup in Portfolio (editor-only prop)",
       'className="t3-chrome"' in portfolio_tsx and "chrome?: boolean" in portfolio_tsx)
 index_tsx = (SRC / "routes/index.tsx").read_text()
 check("editor shell passes chrome prop", "onChange={setData} chrome" in index_tsx)
+# Round 4 blockers: dock states must win the cascade, so assert the exact
+# signature-beating selectors (string presence of the (0,4,1)/(0,4,0) forms).
+check("dock hide hover restated at signature specificity",
+      ".app .dock .dock-hide:hover {" in t3copy and "color: #17141f; background: #f0eef7" in t3copy)
+check("dock focus ring restated at (0,4,1) selector list",
+      ".app .dock .dock-publish:focus-visible," in t3copy
+      and ".app .dock .dock-toggle button:focus-visible {" in t3copy)
+check("segmented track colour on mode-group element",
+      ".app .dock-mode-group {\n  border-color: transparent;\n  background: #f0eef7;" in t3copy)
 
 print(f"\nFAILURES: {len(failures)}")
 sys.exit(1 if failures else 0)
