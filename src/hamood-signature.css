@@ -6,8 +6,8 @@
   --hf-soft: #111114;
   --hf-raised: #19191d;
   --hf-paper: #f7f7f8;
-  --hf-muted: #a6a6af;
-  --hf-quiet: #73737d;
+  --hf-muted: #b9b9c4;
+  --hf-quiet: #a8a8b4;
   --hf-slate: #a7abc2;
   --hf-ease: cubic-bezier(.22,.72,.2,1);
   --hf-spring: cubic-bezier(.2,1.12,.32,1);
@@ -319,7 +319,7 @@
 .fleed-customize-panel .cz-panel-intro > p {
   max-width: 26rem;
   margin-top: 8px;
-  color: #a6a6af;
+  color: #b9b9c4;
   font: 400 12px/1.6 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: 0;
 }
@@ -352,7 +352,7 @@
 .fleed-customize-panel .cz-depth-tabs > button {
   min-height: 41px;
   border-radius: 10px;
-  color: #a6a6af;
+  color: #b9b9c4;
   font: 550 12px/1.2 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   transition: color .2s ease, background .2s ease, box-shadow .2s ease;
 }
@@ -413,7 +413,7 @@
   letter-spacing: -.01em;
 }
 .fleed-customize-panel .cz-look-hint {
-  color: #a6a6af;
+  color: #b9b9c4;
   font: 400 10px/1.4 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
 }
 .fleed-customize-panel .cz-look-preview { height: 66px; border-radius: 9px; }
@@ -485,7 +485,7 @@
   border: 1px solid rgba(247,247,248,.14);
   border-radius: 12px;
   background: rgba(247,247,248,.055);
-  color: #a6a6af;
+  color: #b9b9c4;
 }
 .fleed-elements-panel .el-search:focus-within {
   border-color: rgba(167,171,194,.68);
@@ -499,7 +499,7 @@
   background: transparent;
   font: 400 12px/1.4 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
 }
-.fleed-elements-panel .el-search input::placeholder { color: #73737d; }
+.fleed-elements-panel .el-search input::placeholder { color: #c6c7d2; }
 .fleed-elements-panel .cz-depth-tabs { margin-top: -2px; }
 .fleed-elements-panel .el-options {
   display: grid;
@@ -528,7 +528,7 @@
   font: 550 12px/1.3 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
 }
 .fleed-elements-panel .el-option-copy small {
-  color: #a6a6af;
+  color: #b9b9c4;
   font: 400 10px/1.45 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
 }
 .fleed-elements-panel .el-option-action {
@@ -550,7 +550,7 @@
 .fleed-elements-panel .el-option-action:disabled { opacity: .35; }
 .fleed-elements-panel .el-empty {
   padding: 18px 10px;
-  color: #a6a6af;
+  color: #b9b9c4;
   font: 400 12px/1.5 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   text-align: center;
 }

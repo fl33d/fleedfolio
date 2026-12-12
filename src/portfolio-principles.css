@@ -35,6 +35,7 @@
 /* Section rule bars: transparent in every look (neo paints them accent at
    higher specificity) and never animated in. The 1px flex spacer remains
    as layout whitespace only. */
+.pf-section-rule { background: transparent; }
 .app[data-look] .pf-section-rule { background: transparent; }
 .is-in .pf-section-rule { transform: none; }
 
@@ -52,3 +53,17 @@
 .field:hover::after { background: transparent; }
 .portfolio .pf-name .field:hover::after,
 .portfolio .pf-name .field:focus-within::after { background: transparent; }
+
+/* Round 2 audit leftovers: skills block frame, email baseline, and the
+   card borders in grid/spotlight work layouts + aero look. Cards keep
+   their tint fill, radius and shadow; only the 1px frame goes.
+   (Brutal 2px ink and print 1.5px ink frames remain: emphatic look
+   borders >=1.5px, covered by the header exemption.) */
+.pf-skills { border-top-color: transparent; border-bottom-color: transparent; }
+.pf-email::after { background: transparent; }
+.app[data-work-layout='grid'] .pf-work,
+.app[data-work-layout='spotlight'] .pf-work { border-color: transparent; }
+.app[data-look='aero'] .pf-work { border-color: transparent; }
+
+/* Chip input: visible focus (base rule zeroes the outline). */
+.pf-chip-input:focus-visible { outline: 2px solid var(--accent-c); outline-offset: 2px; }

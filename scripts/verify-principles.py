@@ -20,7 +20,10 @@ Documented exclusions (user content / data, not brand chrome):
   accents to calm ones; never rendered as-is).
 Language dot colours in SkillRail.tsx are NOT excluded: the green brand
 hues (#178600, #89e051, #00b4ab, #41b883) were hue-rotated into the
-blue-violet range at equal lightness (Draft 2).
+blue-violet range at equal lightness (Draft 2). The same rotation was
+applied to green fills in public/icons/*.svg (Draft 3, 12 colours), and
+hardcoded placeholder/small-text greys that bypassed the tokens were
+raised at source (refinement placeholder mixes now consume var(--faint)).
 """
 import re
 import sys
@@ -193,6 +196,53 @@ check("generic :focus-visible outline rule present",
 check("dialog :focus-visible outline present",
       "outline: 2px solid #c5c7d8" in sig)
 
+# ── Round 2 audit blockers: placeholders, literals, SVGs, inventory ──
+# No ::placeholder rule may hardcode an ink mix below the --faint floor;
+# editor placeholders must consume the token.
+ph_mixes = []
+for fname, text in css_text.items():
+    for rule in re.findall(r"::placeholder[^{]*\{([^}]*)\}", text):
+        for pct in re.findall(r"color-mix\(in oklab,\s*var\(--ink\)\s*(\d+)%", rule):
+            ph_mixes.append((fname, int(pct)))
+check("no ::placeholder ink-mix below 75%", all(p >= 75 for _, p in ph_mixes), str(ph_mixes))
+refinement = css_text.get("portfolio-refinement.css", "")
+check("refinement placeholders consume var(--faint)",
+      ".mode-edit .field-input::placeholder { color: var(--faint); opacity:1; }" in refinement
+      and ".mode-edit .pf-name .field-input::placeholder { color: var(--faint); }" in refinement
+      and ".mode-edit .pf-chip-input::placeholder { color: var(--faint); }" in refinement)
+
+# Hardcoded dark-panel greys that failed at real panel alphas must be gone.
+for lit in ("#a6a6af", "#73737d", "#716b64"):
+    check(f"literal {lit} absent from CSS", lit not in all_css.lower())
+
+# Elements search placeholder vs its real backdrop (white .075 over the
+# .87 panel over cream) and share handle placeholder vs opaque dialog bg.
+mel = re.search(r"\.fleed-elements-panel \.el-search input::placeholder \{ color: (#[0-9a-f]{6}); \}", sig)
+if mel:
+    wrap_bg = composite_over((255, 255, 255), 0.075, composite_over((17, 17, 20), 0.87, cream))
+    r = round(contrast_rgb(hex_rgb(mel.group(1)), wrap_bg), 2)
+    check("elements search placeholder >= 4.5:1 on real wrap bg", r >= 4.5, f"{mel.group(1)} = {r}:1")
+else:
+    check("elements search placeholder found", False, "selector not parsed")
+
+msh = re.search(r"\.share-handle-input::placeholder \{ color: (#[0-9a-f]{6}); \}", styles)
+if msh:
+    r = round(contrast_rgb(hex_rgb(msh.group(1)), hex_rgb("#171614")), 2)
+    check("share handle placeholder >= 4.5:1 on dialog bg", r >= 4.5, f"{msh.group(1)} = {r}:1")
+else:
+    check("share handle placeholder found", False, "selector not parsed")
+
+# SVG icon assets: no green-tinted fills remain (6- and 3-digit hexes).
+svg_bad = []
+for p in sorted((ROOT / "public" / "icons").glob("*.svg")):
+    for h in re.findall(r"#([0-9a-fA-F]{6})\b", p.read_text()):
+        if green_tinted(h):
+            svg_bad.append((p.name, h))
+    for h in re.findall(r"(?<![0-9a-fA-F#])#([0-9a-fA-F]{3})(?![0-9a-fA-F])", p.read_text()):
+        if green_tinted("".join(c * 2 for c in h)):
+            svg_bad.append((p.name, h))
+check("no green-tinted hex in public/icons/*.svg", not svg_bad, str(svg_bad[:6]))
+
 principles = css_text.get("portfolio-principles.css", "")
 for selector in [
     ".pf-works { border-top-color: transparent; }",
@@ -220,6 +270,12 @@ for selector in [
     ".field::after { background: transparent; }",
     ".field:hover::after { background: transparent; }",
     ".portfolio .pf-name .field:hover::after,",
+    ".pf-skills { border-top-color: transparent; border-bottom-color: transparent; }",
+    ".pf-email::after { background: transparent; }",
+    ".app[data-work-layout='grid'] .pf-work,",
+    ".app[data-work-layout='spotlight'] .pf-work { border-color: transparent; }",
+    ".app[data-look='aero'] .pf-work { border-color: transparent; }",
+    ".pf-chip-input:focus-visible { outline: 2px solid var(--accent-c); outline-offset: 2px; }",
 ]:
     check(f"hairline/fill override: {selector.split(' ')[0]}", selector in principles)
 check("skill-editor override is .app-scoped (no unscoped leak)",

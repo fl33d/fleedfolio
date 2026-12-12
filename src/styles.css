@@ -475,7 +475,7 @@ html { scroll-behavior: smooth; }
 .share-handle-row { display: flex; align-items: center; min-width: 0; padding: .65rem .75rem; border: 1px solid rgb(255 255 255 / .16); background: rgb(0 0 0 / .12); border-radius: 9px; }
 .share-handle-prefix { flex: none; color: #aaa49c; font-family: var(--font-mono); font-size: .69rem; }
 .share-handle-input { flex: 1; width: 100%; min-width: 0; background: transparent; color: #e9e5dc; font-family: var(--font-mono); font-size: .76rem; }
-.share-handle-input::placeholder { color: #716b64; }
+.share-handle-input::placeholder { color: #b9b9c4; }
 .share-handle-input[aria-invalid='true'] { color: #f5aa9c; }
 .share-field-help { color: #aaa49c; font-size: .7rem; line-height: 1.5; }
 .share-address-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
