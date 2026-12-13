@@ -1,3 +1,11 @@
+# CURRENT STATUS — FLEEDFOLIO (USER CONFIRMED)
+
+Fleedfolio is **finished**. It is no longer the active development priority. Treat it as completed portfolio evidence and a product requiring only maintenance. Do not launch new features, redesigns, migrations or scope expansion without the user's explicit request. Preserve existing routes, data and production-sensitive infrastructure. Security, reliability and genuine regressions can be investigated, but consequential fixes still follow the HQ approval boundaries.
+
+This current status note supersedes older dated source plans that described Fleedfolio as the primary build priority. The rest of this repository's technical safety and deployment guardrails continue to apply.
+
+---
+
 # Fleed — agent instructions
 
 ## Project overview
