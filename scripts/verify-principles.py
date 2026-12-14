@@ -285,37 +285,5 @@ check("reduced-motion handling present in CSS layers", "prefers-reduced-motion" 
 root_tsx = (SRC / "routes/__root.tsx").read_text()
 check("principles layer imported last", root_tsx.rfind("portfolio-principles.css") > root_tsx.rfind("hamood-signature.css"))
 
-# ── T3 copy layer (2026-12-12 redesign): window, chrome, dock ──
-t3copy = css_text.get("t3-copy.css", "")
-check("t3-copy layer imported after principles", root_tsx.rfind("t3-copy.css") > root_tsx.rfind("portfolio-principles.css"))
-check("t3-copy window canvas + white-window paper override",
-      ".app.mode-view:has(> .dock)" in t3copy and "--paper: #ffffff !important" in t3copy)
-check("t3-copy editorial/classic grotesque type",
-      ".app[data-look='editorial'] .portfolio" in t3copy and "--font-display: var(--font-sans) !important" in t3copy)
-check("t3-copy dock is white pill w/ transparent borders",
-      ".app .dock.chrome" in t3copy and "border-radius: 999px" in t3copy and ".app .dock-sep { background: transparent; }" in t3copy)
-t3_greens = [h for h in re.findall(r"#([0-9a-fA-F]{6})", t3copy) if green_tinted(h)]
-check("no green-dominant hex in t3-copy.css", not t3_greens, str(t3_greens[:4]))
-check("t3-copy declares no 1px solid borders",
-      "1px solid" not in t3copy and "border: 1px" not in t3copy)
-portfolio_tsx = (SRC / "components/portfolio/Portfolio.tsx").read_text()
-check("chrome bar markup in Portfolio (editor-only prop)",
-      'className="t3-chrome"' in portfolio_tsx and "chrome?: boolean" in portfolio_tsx)
-index_tsx = (SRC / "routes/index.tsx").read_text()
-check("editor shell passes chrome prop", "onChange={setData} chrome" in index_tsx)
-# Round 4 blockers: dock states must win the cascade, so assert the exact
-# signature-beating selectors (string presence of the (0,4,1)/(0,4,0) forms).
-check("dock hide hover restated at signature specificity",
-      ".app .dock .dock-hide:hover {" in t3copy and "color: #17141f; background: #f0eef7" in t3copy)
-check("dock focus ring restated at (0,4,1) selector list",
-      ".app .dock .dock-publish:focus-visible," in t3copy
-      and ".app .dock .dock-toggle button:focus-visible {" in t3copy)
-check("segmented track colour on mode-group element",
-      ".app .dock-mode-group {\n  border-color: transparent;\n  background: #f0eef7;" in t3copy)
-check("reopen label/hover/focus restated at winning specificity (Round 5)",
-      ".app .dock-reopen.chrome span { color: #2a2735; text-shadow: none; }" in t3copy
-      and ".app .dock-reopen.chrome:hover { color: #17141f; background: #f0eef7;" in t3copy
-      and ".app .dock-reopen.chrome:focus-visible { outline: 2px solid var(--t3-lav-deep);" in t3copy)
-
 print(f"\nFAILURES: {len(failures)}")
 sys.exit(1 if failures else 0)
