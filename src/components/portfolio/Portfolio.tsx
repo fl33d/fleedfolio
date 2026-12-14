@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { useLocation } from '@tanstack/react-router'
-import { ArrowDown, ArrowUp, ArrowUpRight, ChevronLeft, ChevronRight, Lock, Plus, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpRight, Plus, X } from 'lucide-react'
 
 import {
   emptyCustomSection,
@@ -24,11 +24,9 @@ type Props = {
   data: PortfolioData
   editing: boolean
   onChange?: (next: PortfolioData) => void
-  /** Render the T3-style window chrome (editor shell only, never published pages). */
-  chrome?: boolean
 }
 
-export function Portfolio({ data, editing, onChange, chrome = false }: Props) {
+export function Portfolio({ data, editing, onChange }: Props) {
   const set = <K extends keyof PortfolioData>(key: K, value: PortfolioData[K]) =>
     onChange?.({ ...data, [key]: value })
 
@@ -77,7 +75,6 @@ export function Portfolio({ data, editing, onChange, chrome = false }: Props) {
   const nameFit = data.name.length > 42 || longestNameWord > 20
     ? 'compact' : data.name.length > 28 || longestNameWord > 14
       ? 'balanced' : 'regular'
-  const slugText = data.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'your-portfolio'
 
   // Old shared links may still carry #top and friends; tidy them away
   useEffect(() => {
@@ -95,14 +92,6 @@ export function Portfolio({ data, editing, onChange, chrome = false }: Props) {
       data-align={data.theme.align}
       style={{ '--accent-c': data.accent } as CSSProperties}
     >
-      {chrome && (
-        <div className="t3-chrome" aria-hidden="true">
-          <span className="t3-dots"><i /><i /><i /></span>
-          <span className="t3-nav"><ChevronLeft className="size-4" /><ChevronRight className="size-4" /></span>
-          <span className="t3-url"><Lock className="size-3" />fleed.online/p/{slugText}</span>
-          <span className="t3-mode"><i /><span className="t3-mode-text">{editing ? 'Editing' : 'Preview'}</span></span>
-        </div>
-      )}
       {/* Hero */}
       <section id="top" className={cn('pf-hero slot-host', data.photo && 'has-photo')}>
         <div className="pf-hero-main">
