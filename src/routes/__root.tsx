@@ -13,7 +13,6 @@ import '../liquid-glass.css'
 import '../portfolio-chrome.css'
 import '../hamood-signature.css'
 import '../portfolio-principles.css'
-import '../t3-copy.css'
 
 const siteName = 'fleed — make a portfolio that feels like you'
 const siteDescription =
