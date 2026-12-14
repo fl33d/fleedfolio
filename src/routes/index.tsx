@@ -203,7 +203,7 @@ function Editor() {
         <CvView data={data} publicUrl={publicUrl} onBack={() => setCvOpen(false)} />
       ) : (
         <div key={editing ? 'edit' : 'view'} className="mode-swap">
-          <Portfolio data={data} editing={editing} onChange={setData} />
+          <Portfolio data={data} editing={editing} onChange={setData} chrome />
         </div>
       )}
 
