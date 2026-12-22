@@ -1,4 +1,4 @@
-# Fleed — agent instructions
+# fleedfolio — agent instructions
 
 ## Project overview
 
@@ -45,3 +45,26 @@ Stack: TanStack Start, React 19, TypeScript, Tailwind CSS 4, Vite, Cloudflare Wo
 - Preserve existing local drafts and edit tokens; legacy localStorage keys may be needed for compatibility.
 - Keep the visual style calm, minimal, and accessible. Respect reduced-motion preferences.
 - Prefer hands-on, understandable fixes over large AI-generated rewrites. Explain important changes in plain English because the project owner is learning.
+
+## Shared Fleed working standard (effective 2026-12-22)
+
+- **Reference:** `fleed.app` is the approved design reference. Do not alter its source, layout, copy or live deployment while aligning other projects.
+- **Apply, do not clone:** carry its restraint, hierarchy, spacing, alignment, neutral surfaces, quiet borders, limited colour and direct controls into each product. Keep each product's own information architecture and workflows. Do not copy the portal layout into an editor, learning app or coding workspace.
+- **Wording:** write in plain, specific language. Remove hype, generic slogans, self-congratulation, vague claims, adjective stacking, redundant labels and copy that describes an interaction instead of helping someone use it. State what exists, what it does, what it does not do and what is planned.
+- **Names:** write product names in lowercase: `fleed`, `pergus`, `fleedfolio`, `studeed`. Keep case-sensitive code identifiers, environment variables, package names and historical names unchanged where changing them would break compatibility or erase provenance.
+- **No generic AI output:** do not default to gradients, glowing cards, decorative dashboards, fake product previews, invented metrics, empty navigation, cursor effects or perpetual motion. Every element must serve a real task or convey real state.
+- **Equal quality requirements:** correctness, reliability, design, copy, accessibility, responsiveness, privacy, security, performance, maintainability, documentation and current information are all release requirements. Do not silently trade one away for another.
+- **Build before adding:** inspect existing code, components, dependencies, design decisions and working behaviour. Reuse what exists. Make the smallest complete change. Add a tool, dependency, abstraction or agent only when it solves a defined problem.
+- **Swarm with ownership:** parallelise independent research and file-scoped work. Give each worker an exact task, acceptance criteria and owned files. Do not let agents write concurrently to the same files. Assign one integration owner; reconcile changes, test the combined result and run an independent review.
+- **Current information:** verify changing APIs, package versions, provider rules, prices, quotas, model IDs, service availability and deployment state against current primary sources. Record the verification date. A passing build is not proof of a working live service.
+- **Proof of completion:** inspect the diff and run relevant checks. For interfaces, test the real application at desktop and mobile widths, including keyboard, touch, reduced motion, long content, empty, loading and error states. Report only checks that actually ran.
+- **Continuity:** keep one concise, editable source of truth for current project state, decisions, tasks and next steps. Archive superseded guidance or clearly mark it as historical; do not leave competing instructions active.
+
+## fleedfolio-specific design and editing rules
+
+- fleedfolio is a portfolio editor. The creator's public page is the main canvas; do not turn it into the fleed.app project index.
+- Use the fleed.app visual language in the editor chrome only where it improves hierarchy and consistency. The creator's own portfolio typography, layout, colours and content remain under the creator's control.
+- Preserve guest-first editing, local drafts, edit credentials, JSON backups, CV output, publishing URLs, existing D1 data and all legacy storage keys.
+- Keep edit, visitor preview, publish, CV and backup states distinct. Do not invent uploads, sync, accounts, analytics or server-side capabilities.
+- Keep interface copy factual and short. Do not add slogans, claims, decorative labels or setup steps that are not required.
+- Before UI changes, review the actual editor, published page and dialogs at mobile and desktop sizes. Keep keyboard, touch and reduced-motion behaviour.
