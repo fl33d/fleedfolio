@@ -74,7 +74,7 @@ export function Walkthrough({ open, onClose }: { open: boolean; onClose: () => v
     <Dialog open={open} onOpenChange={(next) => { if (!next) onClose() }}>
       <DialogContent className="tour-dialog">
         <div className="tour-topline">
-          <span>Get to know Fleedfolio</span>
+          <span>Get to know fleedfolio</span>
           <span>{String(stepIndex + 1).padStart(2, '0')} / {String(STEPS.length).padStart(2, '0')}</span>
         </div>
         <div className="tour-progress" style={{ gridTemplateColumns: `repeat(${STEPS.length}, 1fr)` }} aria-label={`Step ${stepIndex + 1} of ${STEPS.length}`}>
