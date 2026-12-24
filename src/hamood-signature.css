@@ -992,3 +992,71 @@ body { -webkit-tap-highlight-color: transparent; }
     backdrop-filter: none !important;
   }
 }
+
+
+
+/* Fleed 2026 — interaction finish: material, motion and tactile feedback. */
+:root { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .app .dock.chrome {
+    -webkit-backdrop-filter: blur(34px) saturate(1.42) contrast(1.025);
+    backdrop-filter: blur(34px) saturate(1.42) contrast(1.025);
+    transition: transform .48s cubic-bezier(.2,1,.28,1), opacity .28s ease,
+      background .28s ease, box-shadow .32s ease, border-color .28s ease;
+  }
+  .app .dock.chrome:not(.dock-hidden):hover {
+    box-shadow: 0 22px 70px rgba(18,20,28,.20), inset 0 1px rgba(255,255,255,.72);
+  }
+  .app .dock-reopen.chrome {
+    -webkit-backdrop-filter: blur(30px) saturate(1.4);
+    backdrop-filter: blur(30px) saturate(1.4);
+    transition: transform .38s cubic-bezier(.2,1.12,.32,1), opacity .24s ease,
+      background .24s ease, box-shadow .28s ease;
+  }
+  .app .dock-reopen.chrome:hover { transform: translateY(-3px) scale(1.025); }
+  .app .dock-control, .app .dock-toggle button, .app .dock .dock-publish,
+  .app .dock .dock-hide, .app .dock .cz-trigger, .app .dock .el-trigger {
+    transition: color .2s ease, background .24s ease, border-color .24s ease,
+      box-shadow .24s ease, transform .32s cubic-bezier(.2,1.12,.32,1);
+  }
+  .app .dock-control:hover, .app .dock-toggle button:hover,
+  .app .dock .dock-publish:hover:not(:disabled), .app .dock .dock-hide:hover,
+  .app .dock .cz-trigger:hover, .app .dock .el-trigger:hover {
+    transform: translateY(-1.5px);
+  }
+  .app .dock-control:active, .app .dock-toggle button:active,
+  .app .dock .dock-hide:active, .app .dock .dock-publish:active:not(:disabled) {
+    transform: scale(.965);
+    transition-duration: .09s;
+  }
+  .cz-panel.fleed-customize-panel,
+  .cz-panel.fleed-customize-panel:has(.el-compact-heading),
+  [data-slot='dialog-content'].fleed-frosted-dialog {
+    -webkit-backdrop-filter: blur(32px) saturate(1.38);
+    backdrop-filter: blur(32px) saturate(1.38);
+    box-shadow: 0 28px 90px rgba(18,20,28,.18), inset 0 1px rgba(255,255,255,.72);
+  }
+  .fleed-customize-panel .cz-look,
+  .fleed-elements-panel .el-option-row,
+  .fleed-customize-panel .cz-palette,
+  .fleed-customize-panel .cz-utility {
+    transition: transform .3s cubic-bezier(.2,1.12,.32,1), border-color .22s ease,
+      background .22s ease, box-shadow .24s ease;
+  }
+  .fleed-customize-panel .cz-look:hover,
+  .fleed-elements-panel .el-option-row:hover,
+  .fleed-customize-panel .cz-palette:hover,
+  .fleed-customize-panel .cz-utility:hover { transform: translateY(-2px); }
+  .app .portfolio button:not(:disabled):active { transform: scale(.985); }
+  .app .pf-nav-link { transition: color .22s ease, opacity .22s ease, transform .3s cubic-bezier(.2,1.12,.32,1); }
+  .app .pf-nav-link:hover { transform: translateY(-1px); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app .dock.chrome, .app .dock-reopen.chrome, .cz-panel.fleed-customize-panel,
+  [data-slot='dialog-content'].fleed-frosted-dialog {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
